@@ -3,6 +3,11 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#111512">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Пиренеи">
+<link rel="apple-touch-icon" href="./icon.svg">
 <meta name="description" content="Пиренеи — кофейня в Ставрополе. Завтраки, кофе, авторская кухня и уютная атмосфера.">
 <title>Пиренеи — кофейня в Ставрополе</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -22,14 +27,47 @@ header{position:sticky;top:0;z-index:20;background:#111512eF;backdrop-filter:blu
 footer{background:#0b0e0c;padding:36px 0;border-top:1px solid #ffffff14}.footer-row{display:flex;justify-content:space-between;align-items:center;gap:25px}.footer-brand{font:600 25px "Playfair Display"}.footer-small,.copyright{font-size:10px;color:#879087;margin-top:5px}.footer-links{display:flex;gap:22px;color:#c4ccc1;font-size:12px}
 @media(max-width:820px){.navlinks{display:none;position:absolute;top:78px;left:0;right:0;background:#111512;padding:23px;flex-direction:column;gap:19px;border-bottom:1px solid var(--line)}.navlinks.open{display:flex}.nav-cta{display:none}.menu-toggle{display:block}.hero-grid,.intro-grid,.coffee-grid,.visit-grid{grid-template-columns:1fr;gap:32px}.hero{padding:30px 0 65px}.hero-visual{min-height:350px;order:-1}.hero h1{font-size:60px}.intro-quote{min-height:260px}.feature-grid{grid-template-columns:1fr;gap:25px}.menu-grid{grid-template-columns:1fr}.footer-row{align-items:flex-start;flex-direction:column}}
 @media(max-width:480px){.wrap{width:calc(100% - 30px)}.topline{font-size:9px}.hero h1{font-size:49px}.hero-meta{gap:12px;font-size:9px}.section-title{font-size:39px}.visit h2{font-size:41px}}
-body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27270%27 height=%27165%27 viewBox=%270 0 270 165%27%3E%3Ctext x=%278%27 y=%2790%27 transform=%27rotate(-25 8 90)%27 fill=%27%23ffffff%27 fill-opacity=%271%27 stroke=%27%23000000%27 stroke-opacity=%27.8%27 stroke-width=%271.5%27 paint-order=%27stroke%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2724%27 letter-spacing=%272%27%3Emade by vikhr%3C/text%3E%3C/svg%3E");background-repeat:repeat;background-size:270px 165px}</style></head>
+body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;opacity:.28;background-image:url("data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%27270%27 height=%27165%27 viewBox=%270 0 270 165%27%3E%3Ctext x=%278%27 y=%2790%27 transform=%27rotate(-25 8 90)%27 fill=%27%23ffffff%27 fill-opacity=%271%27 stroke=%27%23000000%27 stroke-opacity=%27.8%27 stroke-width=%271.5%27 paint-order=%27stroke%27 font-family=%27Arial,sans-serif%27 font-weight=%27700%27 font-size=%2724%27 letter-spacing=%272%27%3Emade by vikhr%3C/text%3E%3C/svg%3E");background-repeat:repeat;background-size:270px 165px}
+/* Новые интерактивные блоки */
+.status-pill{display:inline-flex;align-items:center;gap:9px;padding:10px 14px;background:var(--card);border:1px solid var(--line);font-size:12px;color:var(--text);margin-top:16px}
+.status-dot{width:9px;height:9px;border-radius:50%;background:#d6a45e;box-shadow:0 0 0 4px #d6a45e22}
+.status-pill.is-open .status-dot{background:#83bd82;box-shadow:0 0 0 4px #83bd8222}
+.menu-search{max-width:560px;margin:0 auto 24px;position:relative}
+.menu-search input{width:100%;padding:15px 18px 15px 45px;background:var(--card);border:1px solid var(--line);color:var(--text);font:inherit;outline:none}
+.menu-search input:focus{border-color:var(--green)}
+.menu-search:before{content:"⌕";position:absolute;left:16px;top:7px;font-size:25px;color:var(--muted)}
+.menu-item{cursor:pointer;border-radius:2px;transition:background .22s,border-color .22s,transform .22s}
+.menu-item:hover{background:#242d26;border-color:#71836d;transform:translateY(-2px)}
+.menu-empty{display:none;text-align:center;padding:24px;color:var(--muted);font-size:13px}
+.menu-modal{position:fixed;inset:0;z-index:10001;background:#050806d9;display:none;align-items:center;justify-content:center;padding:20px}
+.menu-modal.open{display:flex}
+.menu-modal-card{width:min(440px,100%);background:var(--panel);border:1px solid var(--line);padding:28px;position:relative;box-shadow:0 20px 70px #0009}
+.menu-modal-close{position:absolute;right:14px;top:10px;background:none;border:0;color:var(--text);font-size:27px;cursor:pointer}
+.menu-modal-card h3{font:600 29px "Playfair Display";margin:10px 32px 12px 0}
+.menu-modal-card p{color:var(--muted);font-size:13px;line-height:1.75}
+.loyalty{padding:76px 0;background:var(--panel);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.loyalty-card{max-width:800px;margin:auto;padding:34px;background:var(--card);border:1px solid var(--line);text-align:center}
+.loyalty-card p{color:var(--muted);line-height:1.8;font-size:14px;max-width:600px;margin:0 auto 22px}
+.reviews{padding:76px 0}
+.review-card{max-width:800px;margin:auto;padding:30px;background:var(--card);border:1px solid var(--line);text-align:center}
+.review-stars{color:var(--accent);font-size:24px;letter-spacing:5px;margin:12px 0}
+.reviews-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:22px}
+.install-button{display:none}
+.mobile-bar{display:none}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@media(max-width:820px){body{padding-bottom:68px}.mobile-bar{position:fixed;z-index:10000;bottom:0;left:0;right:0;display:grid;grid-template-columns:repeat(4,1fr);background:#111512f5;backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 5px calc(8px + env(safe-area-inset-bottom))}
+.mobile-bar a,.mobile-bar button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:#cbd2c8;font-size:10px;background:none;border:0;padding:4px 2px}
+.mobile-bar span{font-size:18px;line-height:1.1}.install-button{display:inline-flex}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important;animation:none!important}.reveal{opacity:1;transform:none}}
+</style></head>
 <body>
 <div class="topline"><div class="wrap"><span>Кофейня · Ставрополь</span><span>Артёма, 18Б · 08:00—22:00*</span></div></div>
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">П</span><span><span class="brand-name">Пиренеи</span><span class="brand-sub">COFFEE · FOOD · MOMENTS</span></span></a><nav class="navlinks" id="navlinks"><a href="#about">О кофейне</a><a href="#menu">Меню</a><a href="#coffee">Кофе</a><a href="#photos">Фото</a><a href="#visit">Контакты</a></nav><a class="nav-cta" href="#visit">Найти нас ↗</a><button class="menu-toggle" aria-label="Открыть меню" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><span class="brand-mark">П</span><span><span class="brand-name">Пиренеи</span><span class="brand-sub">COFFEE · FOOD · MOMENTS</span></span></a><nav class="navlinks" id="navlinks"><a href="#about">О кофейне</a><a href="#menu">Меню</a><a href="#coffee">Кофе</a><a href="#photos">Фото</a><a href="#visit">Контакты</a></nav><a class="nav-cta" href="#visit">Найти нас ↗</a><button class="nav-cta install-button" id="installApp" type="button" onclick="installCafeApp()">Установить приложение</button><button class="menu-toggle" aria-label="Открыть меню" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button></div></header>
 <main id="home">
-<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Место для маленьких радостей</div><h1>Ваше время.<br><em>Ваш вкус.</em><br>Ваши Пиренеи.</h1><p class="hero-copy">Кофейня, куда приходят за хорошим кофе, неспешными завтраками и вкусной едой. Устройте себе паузу в центре Ставрополя — на несколько минут или на целое утро.</p><div class="actions"><a class="btn" href="#menu">Изучить меню ↓</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/pirenei/140970771775/">Яндекс Карты ↗</a></div><div class="hero-meta"><span>Завтраки 08:00–22:00</span><span>Кофе с собой</span></div></div><div class="hero-visual"><div class="hero-stamp"><strong>Пиренеи</strong><span>Кофе, завтраки и уютная атмосфера. Ставрополь, улица Артёма, 18Б.</span></div></div></div></section>
+<section class="hero"><div class="wrap hero-grid"><div><div class="eyebrow">Место для маленьких радостей</div><h1>Ваше время.<br><em>Ваш вкус.</em><br>Ваши Пиренеи.</h1><p class="hero-copy">Кофейня, куда приходят за хорошим кофе, неспешными завтраками и вкусной едой. Устройте себе паузу в центре Ставрополя — на несколько минут или на целое утро.</p><div class="actions"><a class="btn" href="#menu">Изучить меню ↓</a><a class="btn btn-ghost" target="_blank" rel="noopener" href="https://yandex.ru/maps/org/pirenei/140970771775/">Яндекс Карты ↗</a></div><div class="hero-meta"><span>Завтраки 08:00–22:00</span><span>Кофе с собой</span></div><div class="status-pill" id="cafeStatus" aria-live="polite"><i class="status-dot"></i><span>Проверяем часы работы…</span></div></div><div class="hero-visual"><div class="hero-stamp"><strong>Пиренеи</strong><span>Кофе, завтраки и уютная атмосфера. Ставрополь, улица Артёма, 18Б.</span></div></div></div></section>
 <section class="intro" id="about"><div class="wrap intro-grid"><div><div class="eyebrow">Добро пожаловать</div><h2 class="section-title">Больше, чем просто чашка кофе</h2><p>«Пиренеи» — кофейня с завтраками на весь день, сэндвичами, круассанами, супами, салатами, пастой, поке, свежей выпечкой и авторскими напитками. В карточке Яндекс Карт отмечены кофе навынос, Wi‑Fi, летняя терраса и возможность прийти с питомцем.</p><div class="intro-stats"><div class="stat"><b>08:00–22:00</b><span>Завтраки в течение дня*</span></div><div class="stat"><b>от 220 ₽</b><span>Капучино по карточке Яндекса</span></div><div class="stat"><b>4.3 / 5</b><span>Рейтинг в Яндекс Картах*</span></div><div class="stat"><b>Ставрополь</b><span>Улица Артёма, 18Б</span></div></div></div><div class="intro-quote"><p>«Место, где можно замедлиться и насладиться моментом».</p></div></div></section>
-<section class="menu-section" id="menu"><div class="wrap"><div class="section-head"><div class="eyebrow">Вкусные моменты</div><h2 class="section-title">Меню «Пиренеи»</h2><p>Собрал опубликованные позиции меню и цены. На Яндекс Картах меню доставки дополнительно разделено на восемь категорий.</p></div><div class="filters"><button class="filter active" data-filter="all">Всё меню</button><button class="filter" data-filter="breakfast">Завтраки</button><button class="filter" data-filter="porridge">Каши</button><button class="filter" data-filter="salad">Салаты</button><button class="filter" data-filter="bakery">Сэндвичи и круассаны</button><button class="filter" data-filter="pasta">Паста</button><button class="filter" data-filter="soup">Супы</button><button class="filter" data-filter="poke">Поке</button><button class="filter" data-filter="sweet">Сладкое</button></div>
+<section class="menu-section" id="menu"><div class="wrap"><div class="section-head"><div class="eyebrow">Вкусные моменты</div><h2 class="section-title">Меню «Пиренеи»</h2><p>Собрал опубликованные позиции меню и цены. На Яндекс Картах меню доставки дополнительно разделено на восемь категорий.</p></div><div class="menu-search"><input id="menuSearch" type="search" placeholder="Найти блюдо в меню…" aria-label="Поиск по меню"></div><div class="filters"><button class="filter active" data-filter="all">Всё меню</button><button class="filter" data-filter="breakfast">Завтраки</button><button class="filter" data-filter="porridge">Каши</button><button class="filter" data-filter="salad">Салаты</button><button class="filter" data-filter="bakery">Сэндвичи и круассаны</button><button class="filter" data-filter="pasta">Паста</button><button class="filter" data-filter="soup">Супы</button><button class="filter" data-filter="poke">Поке</button><button class="filter" data-filter="sweet">Сладкое</button></div>
 <div class="menu-group" data-group="breakfast"><h3>Завтраки</h3><div class="menu-grid">
 <article class="menu-item" data-category="breakfast"><div><div class="dish-name">Бенедикт с лососем</div></div><div class="price">570 ₽</div></article>
 <article class="menu-item" data-category="breakfast"><div><div class="dish-name">Бенедикт с беконом</div></div><div class="price">340 ₽</div></article>
@@ -67,10 +105,11 @@ body::after{content:"";position:fixed;inset:0;z-index:9999;pointer-events:none;o
 <div class="menu-group" data-group="sweet"><h3>Сладкое</h3><div class="menu-grid"><article class="menu-item" data-category="sweet"><div><div class="dish-name">Сырники со сметаной</div></div><div class="price">450 ₽</div></article><article class="menu-item" data-category="sweet"><div><div class="dish-name">Гранола с йогуртом и бананом</div></div><div class="price">260 ₽</div></article></div><p class="small-note" style="color:var(--muted)">Другие позиции категории могут меняться.</p></div>
 </div></section>
 <section class="coffee-section" id="coffee"><div class="wrap coffee-grid"><div class="coffee-copy"><div class="eyebrow">Кофе — отдельный повод заглянуть</div><h2 class="section-title">Хорошая чашка. Нужная пауза.</h2><p>В карточке «Пиренеев» Яндекс отмечает кофе, кофе навынос и обжарку кофе. Из опубликованных цен известна стоимость капучино — от 220 ₽. Остальные напитки и их стоимость лучше уточнить у бариста.</p><div class="coffee-price"><span>Капучино</span><strong>от 220 ₽</strong></div><p class="small-note">Цена взята из карточки Яндекс Карт и может меняться.</p></div></div></section>
-<section class="features"><div class="wrap feature-grid"><div class="feature"><div class="feature-icon">✳</div><h3>Кофе навынос</h3><p>Возьмите любимый напиток с собой.</p></div><div class="feature"><div class="feature-icon">☀</div><h3>Завтраки весь день</h3><p>В карточке заведения указано время завтраков 08:00–22:00.</p></div><div class="feature"><div class="feature-icon">♡</div><h3>Можно с питомцами</h3><p>Яндекс Карты отмечают кофейню как pet-friendly.</p></div></div></section>
+<section class="reviews" id="reviews"><div class="wrap"><div class="section-head"><div class="eyebrow">Мнение гостей</div><h2 class="section-title">Отзывы посетителей</h2><p>Посмотрите впечатления гостей и поделитесь своим мнением на Яндекс Картах.</p></div><div class="review-card"><div class="review-stars" aria-label="Отзывы гостей">★★★★★</div><p>Читайте реальные отзывы о кухне, кофе и атмосфере кофейни на странице заведения.</p><div class="reviews-actions"><a class="btn" href="https://yandex.ru/maps/org/pirenei/140970771775/reviews/" target="_blank" rel="noopener">Читать отзывы ↗</a><a class="btn btn-ghost" href="https://yandex.ru/maps/org/pirenei/140970771775/" target="_blank" rel="noopener">Открыть Яндекс Карты</a></div></div></div></section><section class="features"><div class="wrap feature-grid"><div class="feature"><div class="feature-icon">✳</div><h3>Кофе навынос</h3><p>Возьмите любимый напиток с собой.</p></div><div class="feature"><div class="feature-icon">☀</div><h3>Завтраки весь день</h3><p>В карточке заведения указано время завтраков 08:00–22:00.</p></div><div class="feature"><div class="feature-icon">♡</div><h3>Можно с питомцами</h3><p>Яндекс Карты отмечают кофейню как pet-friendly.</p></div></div></section>
 <section class="gallery" id="photos"><div class="wrap"><div class="section-head"><div class="eyebrow">Атмосфера</div><h2 class="section-title">Интерьер «Пиренеев»</h2></div><figure class="gallery-photo"><img src="https://edagda.ru/sites/default/files/styles/restatrunt_photo_full/public/2026-05/2_51.jpg?itok=PExVeMGN" alt="Интерьер кофейни «Пиренеи» в Ставрополе" loading="lazy"></figure></div></section>
-<section class="visit" id="visit"><div class="wrap visit-grid"><div><div class="eyebrow">Ждём вас в гости</div><h2>До встречи в «Пиренеях»</h2><div class="detail"><span class="detail-icon">⌖</span><div><strong>Адрес</strong>ул. Артёма, 18Б, микрорайон № 2,<br>Ленинский район, Ставрополь</div></div><div class="detail"><span class="detail-icon">◷</span><div><strong>Часы работы</strong>Ежедневно, 08:00–22:00*</div></div><div class="detail"><span class="detail-icon">☎</span><div><strong>Телефон</strong><a href="tel:+79096606660">+7 (909) 660-66-60</a></div></div><a class="btn" href="https://yandex.ru/maps/?text=%D0%9F%D0%B8%D1%80%D0%B5%D0%BD%D0%B5%D0%B8%2C%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D1%80%D1%82%D1%91%D0%BC%D0%B0%2C%2018%D0%91" target="_blank" rel="noopener">Построить маршрут ↗</a><p class="small-note" style="color:var(--muted);margin-top:15px">*График может отличаться в выходные и праздничные дни — проверьте его в карточке Яндекс Карт.</p></div></div></section>
-</main><footer><div class="wrap footer-row"><div><div class="footer-brand">Пиренеи</div><div class="footer-small">COFFEE · FOOD · MOMENTS</div></div><div class="footer-links"><a href="#about">О кофейне</a><a href="#menu">Меню</a><a href="#photos">Фото</a><a href="#visit">Контакты</a></div><div class="copyright">© 2026 Пиренеи · Ставрополь</div></div></footer>
+<section class="loyalty" id="loyalty"><div class="wrap"><div class="section-head"><div class="eyebrow">Приятные бонусы</div><h2 class="section-title">Программа лояльности</h2></div><div class="loyalty-card"><h3 class="section-title" style="font-size:32px">Больше поводов заглянуть</h3><p>Уточните у команды «Пиренеев», какие бонусы, скидки и условия программы лояльности действуют сейчас. Так на сайте не будет устаревших обещаний.</p><a class="btn" href="tel:+79096606660">Узнать условия по телефону ↗</a></div></div></section><section class="visit" id="visit"><div class="wrap visit-grid"><div><div class="eyebrow">Ждём вас в гости</div><h2>До встречи в «Пиренеях»</h2><div class="detail"><span class="detail-icon">⌖</span><div><strong>Адрес</strong>ул. Артёма, 18Б, микрорайон № 2,<br>Ленинский район, Ставрополь</div></div><div class="detail"><span class="detail-icon">◷</span><div><strong>Часы работы</strong>Ежедневно, 08:00–22:00*</div></div><div class="detail"><span class="detail-icon">☎</span><div><strong>Телефон</strong><a href="tel:+79096606660">+7 (909) 660-66-60</a></div></div><a class="btn" href="https://yandex.ru/maps/?text=%D0%9F%D0%B8%D1%80%D0%B5%D0%BD%D0%B5%D0%B8%2C%20%D0%A1%D1%82%D0%B0%D0%B2%D1%80%D0%BE%D0%BF%D0%BE%D0%BB%2C%20%D1%83%D0%BB%D0%B8%D1%86%D0%B0%20%D0%90%D1%80%D1%82%D1%91%D0%BC%D0%B0%2C%2018%D0%91" target="_blank" rel="noopener">Построить маршрут ↗</a><p class="small-note" style="color:var(--muted);margin-top:15px">*График может отличаться в выходные и праздничные дни — проверьте его в карточке Яндекс Карт.</p></div></div></section>
+</main><div class="menu-modal" id="menuModal" role="dialog" aria-modal="true" aria-labelledby="modalDishName"><div class="menu-modal-card"><button class="menu-modal-close" id="modalClose" aria-label="Закрыть">×</button><div class="eyebrow">Позиция меню</div><h3 id="modalDishName"></h3><div class="price" id="modalDishPrice"></div><p id="modalDishDescription">Подробный состав и возможные аллергены уточняйте у сотрудников кофейни. Ассортимент может меняться.</p><a class="btn" href="tel:+79096606660">Уточнить состав ↗</a></div></div>
+<nav class="mobile-bar" aria-label="Быстрая навигация"><a href="#menu"><span>☷</span>Меню</a><a href="#reviews"><span>☆</span>Отзывы</a><a href="tel:+79096606660"><span>☎</span>Позвонить</a><a href="#visit"><span>⌖</span>Адрес</a></nav><footer><div class="wrap footer-row"><div><div class="footer-brand">Пиренеи</div><div class="footer-small">COFFEE · FOOD · MOMENTS</div></div><div class="footer-links"><a href="#about">О кофейне</a><a href="#menu">Меню</a><a href="#photos">Фото</a><a href="#visit">Контакты</a></div><div class="copyright">© 2026 Пиренеи · Ставрополь</div></div></footer>
 <script>
 const filters=document.querySelectorAll('.filter');
 const groups=document.querySelectorAll('.menu-group');
@@ -81,4 +120,59 @@ filters.forEach(button=>button.addEventListener('click',()=>{
  groups.forEach(group=>group.hidden=selected!=='all'&&group.dataset.group!==selected);
 }));
 document.querySelectorAll('.navlinks a').forEach(link=>link.addEventListener('click',()=>document.getElementById('navlinks').classList.remove('open')));
+
+const searchInput=document.getElementById('menuSearch');
+const menuEmpty=document.getElementById('menuEmpty');
+function applyMenuFilter(){
+ const selected=document.querySelector('.filter.active')?.dataset.filter||'all';
+ const query=(searchInput?.value||'').trim().toLocaleLowerCase('ru');
+ let shown=0;
+ document.querySelectorAll('.menu-group').forEach(group=>{
+  let groupShown=0;
+  group.querySelectorAll('.menu-item').forEach(item=>{
+   const categoryMatch=selected==='all'||group.dataset.group===selected;
+   const text=item.innerText.toLocaleLowerCase('ru');
+   const searchMatch=!query||text.includes(query);
+   item.hidden=!(categoryMatch&&searchMatch);
+   if(!item.hidden){shown++;groupShown++;}
+  });
+  group.hidden=groupShown===0;
+ });
+ if(menuEmpty)menuEmpty.style.display=shown===0?'block':'none';
+}
+filters.forEach(button=>button.addEventListener('click',()=>setTimeout(applyMenuFilter,0)));
+searchInput?.addEventListener('input',applyMenuFilter);
+const modal=document.getElementById('menuModal');
+const closeModal=()=>modal?.classList.remove('open');
+document.querySelectorAll('.menu-item').forEach(item=>{
+ item.setAttribute('tabindex','0');item.setAttribute('role','button');
+ const open=()=>{
+  document.getElementById('modalDishName').textContent=item.querySelector('.dish-name')?.textContent||'Блюдо';
+  document.getElementById('modalDishPrice').textContent=item.querySelector('.price')?.textContent||'';
+  modal.classList.add('open');
+ };
+ item.addEventListener('click',open);
+ item.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open();}});
+});
+document.getElementById('modalClose')?.addEventListener('click',closeModal);
+modal?.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+function updateCafeStatus(){
+ const now=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Moscow'}));
+ const day=now.getDay(),minutes=now.getHours()*60+now.getMinutes();
+ const opening=(day===0||day===6)?9*60:8*60,closing=22*60;
+ const isOpen=minutes>=opening&&minutes<closing;
+ const el=document.getElementById('cafeStatus');if(!el)return;
+ el.classList.toggle('is-open',isOpen);
+ el.querySelector('span').textContent=isOpen?'Сейчас открыто · до 22:00':(minutes<opening?'Сейчас закрыто · откроется в '+(opening===540?'09:00':'08:00'):'Сейчас закрыто · откроется завтра');
+}
+updateCafeStatus();setInterval(updateCafeStatus,60000);
+const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');revealObserver.unobserve(entry.target);}}),{threshold:.12});
+document.querySelectorAll('.section-head,.menu-group,.feature,.intro-grid,.coffee-copy,.gallery-photo,.visit-grid,.review-card,.loyalty-card').forEach(el=>{el.classList.add('reveal');revealObserver.observe(el);});
+let deferredInstallPrompt=null;
+window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();deferredInstallPrompt=event;const b=document.getElementById('installApp');if(b)b.style.display='inline-flex';});
+window.addEventListener('appinstalled',()=>{deferredInstallPrompt=null;});
+window.installCafeApp=async function(){if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;}else{alert('На iPhone: нажмите «Поделиться» в браузере, затем «На экран Домой». На Android: откройте меню браузера и выберите «Установить приложение».');}};
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+
 </script></body></html>
